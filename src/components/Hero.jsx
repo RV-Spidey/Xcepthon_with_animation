@@ -30,8 +30,8 @@ const Hero = () => {
     const xCloudRight = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
     const opacityCloudsBottom = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
 
-    // Mountains scale animation: stay zoomed in (1.7x) until sun sets and content loads, then zoom out
-    const scaleMountains = useTransform(scrollYProgress, [0, 0.4, 1], [1.7, 1.7, 1]);
+    // Mountains scale animation: stay zoomed in (1.7x) until XCEPTHON content is completely scrolled up, then zoom out
+    const scaleMountains = useTransform(scrollYProgress, [0, 0.8, 1], [1.7, 1.7, 1]);
 
     return (
         <section ref={ref} className="relative min-h-[500vh] w-full bg-goku-dark">
