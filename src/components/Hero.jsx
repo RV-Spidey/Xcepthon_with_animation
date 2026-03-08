@@ -13,10 +13,10 @@ const Hero = () => {
     // Subtle background movements map to full scroll (0-1)
     const yBg = useTransform(scrollYProgress, [0, 1], ["0px", "100px"]);
     
-    // Mountains start visible on page load, then continue parallax throughout
-    const yMountainsBg = useTransform(scrollYProgress, [0, 0.15, 1], ["0px", "0px", "100px"]);
-    const yMountainsMt2 = useTransform(scrollYProgress, [0, 0.15, 1], ["0px", "30px", "60px"]);
-    const yMountainsMt1 = useTransform(scrollYProgress, [0, 0.15, 1], ["0px", "50px", "100px"]);
+    // Mountains start visible on page load, then continue parallax throughout with extended animation
+    const yMountainsBg = useTransform(scrollYProgress, [0, 0.15, 1], ["0px", "0px", "300px"]);
+    const yMountainsMt2 = useTransform(scrollYProgress, [0, 0.15, 1], ["0px", "30px", "250px"]);
+    const yMountainsMt1 = useTransform(scrollYProgress, [0, 0.15, 1], ["0px", "50px", "200px"]);
 
     // Phase 1 (0 to 0.4): Sun sets behind mountains. At 0.4, it's completely down.
     const ySun = useTransform(scrollYProgress, [0, 0.4], ["0px", "500px"]);
@@ -34,7 +34,7 @@ const Hero = () => {
     const scaleMountains = useTransform(scrollYProgress, [0, 0.3, 1], [1.7, 1, 1]);
 
     return (
-        <section ref={ref} className="relative min-h-[300vh] w-full bg-goku-dark">
+        <section ref={ref} className="relative min-h-[500vh] w-full bg-goku-dark">
             {/* The sticky container locks to the viewport for the entire 300vh scroll duration */}
             <div className="sticky top-0 h-[100vh] w-full overflow-visible">
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-goku-orange/20 rounded-full blur-[120px] pointer-events-none animate-pulse-glow"></div>
