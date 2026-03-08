@@ -33,8 +33,9 @@ const Hero = () => {
     const xCloudRight = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
     const opacityCloudsBottom = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
 
-    // Mountains scale animation: stay zoomed in (1.7x) until XCEPTHON content is completely scrolled up, then zoom out
-    const scaleMountains = useTransform(scrollYProgress, [0, 0.8, 1], [1.7, 1.7, 1]);
+    // Mountains scale animation: start at 1.4x (reduced from 1.7 for better desktop balance)
+    // stay zoomed until XCEPTHON content is completely scrolled up (0.8), then zoom out to 0.9
+    const scaleMountains = useTransform(scrollYProgress, [0, 0.8, 1], [1.4, 1.4, 0.9]);
 
     return (
         <section ref={ref} className="relative min-h-[500vh] w-full bg-goku-dark">
@@ -48,13 +49,13 @@ const Hero = () => {
                 {/* Floating clouds from left to right */}
                 <div className="absolute top-0 left-0 w-screen h-screen pointer-events-none" style={{ overflow: 'visible' }}>
                   <FloatingCloud size="large" duration={25} delay={0} top="15%" opacity={0.5} startX="calc(-100vw)" endX="calc(220vw)" />
+                    <FloatingCloud size="xlarge" duration={35} delay={12} top="30%" opacity={0.4} startX="calc(-120vw)" endX="calc(230vw)" />
                   <FloatingCloud size="medium" duration={30} delay={8} top="50%" opacity={0.6} startX="-30vw" endX="calc(250vw)" />
-                  <FloatingCloud size="xlarge" duration={35} delay={12} top="30%" opacity={0.4} startX="calc(-120vw)" endX="calc(130vw)" />
                 </div>
                 
-                <motion.img src={`${import.meta.env.BASE_URL}parallax/sun.svg`} alt="" style={{ x: xSun, y: ySun }} animate={{ rotate: 360 }} transition={{ duration: 12, repeat: Infinity, ease: "linear" }} className="absolute top-[30%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[40%] pointer-events-none mix-blend-screen" />
-                <motion.img src={`${import.meta.env.BASE_URL}parallax/mountain-1.svg`} alt="" style={{ y: yMountainsBg, transformOrigin: "bottom center", scale: scaleMountains }} className="absolute bottom-[20px] sm:bottom-[35px] md:bottom-[50px] w-full left-0 pointer-events-none" />
-                <motion.img src={`${import.meta.env.BASE_URL}parallax/mountain-3.svg`} alt="" style={{ y: yMountainsMt2, transformOrigin: "bottom center", scale: scaleMountains }} className="absolute bottom-[15px] sm:bottom-[28px] md:bottom-[40px] w-full left-0 pointer-events-none" />
+                <motion.img src={`${import.meta.env.BASE_URL}parallax/sun.svg`} alt="" style={{ x: xSun, y: ySun }} animate={{ rotate: 360 }} transition={{ duration: 12, repeat: Infinity, ease: "linear" }} className="absolute top-[28%] sm:top-[32%] md:top-[36%] lg:top-[40%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[48%] sm:w-[44%] md:w-[38%] lg:w-[34%] pointer-events-none mix-blend-screen" />
+                <motion.img src={`${import.meta.env.BASE_URL}parallax/mountain-1.svg`} alt="" style={{ y: yMountainsBg, transformOrigin: "bottom center", scale: scaleMountains }} className="absolute bottom-[10px] sm:bottom-[25px] md:bottom-[35px] lg:bottom-[45px] w-full left-0 pointer-events-none" />
+                <motion.img src={`${import.meta.env.BASE_URL}parallax/mountain-3.svg`} alt="" style={{ y: yMountainsMt2, transformOrigin: "bottom center", scale: scaleMountains }} className="absolute bottom-[5px] sm:bottom-[20px] md:bottom-[30px] lg:bottom-[40px] w-full left-0 pointer-events-none" />
 
                 {/* Foreground Text Content (Z-10, between far mountains and close mountains) */}
                 <motion.div
@@ -126,7 +127,7 @@ const Hero = () => {
                     <motion.img src={`${import.meta.env.BASE_URL}parallax/cloud-bottom.svg`} alt="" style={{ opacity: opacityCloudsBottom }} className="absolute bottom-0 w-full left-0 mix-blend-screen" />
                     <motion.img src={`${import.meta.env.BASE_URL}parallax/clouds-left.svg`} alt="" style={{ x: xCloudLeft }} className="absolute top-[40%] left-0 w-[20%] mix-blend-screen" />
                     <motion.img src={`${import.meta.env.BASE_URL}parallax/clouds-right.svg`} alt="" style={{ x: xCloudRight }} className="absolute top-[40%] right-0 w-[20%] mix-blend-screen" />
-                    <motion.img src={`${import.meta.env.BASE_URL}parallax/mountain-2.svg`} alt="" style={{ y: yMountainsMt1, transformOrigin: "bottom center", scale: scaleMountains }} className="absolute bottom-[-10px] sm:bottom-[-20px] md:bottom-[-30px] w-full left-0 drop-shadow-2xl" />
+                    <motion.img src={`${import.meta.env.BASE_URL}parallax/mountain-2.svg`} alt="" style={{ y: yMountainsMt1, transformOrigin: "bottom center", scale: scaleMountains }} className="absolute bottom-[-15px] sm:bottom-[-25px] md:bottom-[-35px] lg:bottom-[-45px] w-full left-0 drop-shadow-2xl" />
                 </div>
             </div>
 
