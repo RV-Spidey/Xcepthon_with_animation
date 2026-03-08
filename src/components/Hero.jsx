@@ -48,7 +48,7 @@ const Hero = () => {
                 {/* Floating clouds from left to right */}
                 <div className="absolute top-0 left-0 w-screen h-screen pointer-events-none" style={{ overflow: 'visible' }}>
                   <FloatingCloud size="large" duration={25} delay={0} top="15%" opacity={0.5} startX="calc(-100vw)" endX="calc(120vw)" />
-                  <FloatingCloud size="medium" duration={30} delay={8} top="22%" opacity={0.6} startX="30vw" endX="calc(150vw)" />
+                  <FloatingCloud size="medium" duration={30} delay={8} top="50%" opacity={0.6} startX="-30vw" endX="calc(150vw)" />
                   <FloatingCloud size="xlarge" duration={35} delay={16} top="10%" opacity={0.4} startX="calc(-120vw)" endX="calc(130vw)" />
                 </div>
                 
