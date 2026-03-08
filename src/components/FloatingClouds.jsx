@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 
-const FloatingCloud = ({ size = 'medium', duration = 20, delay = 0, top = '20%', opacity = 0.6 }) => {
+const FloatingCloud = ({ size = 'medium', duration = 20, delay = 0, top = '20%', opacity = 0.6, startX = '-100px' }) => {
   const sizeMap = {
     small: 'w-20 h-20',
     medium: 'w-32 h-32',
@@ -10,8 +10,8 @@ const FloatingCloud = ({ size = 'medium', duration = 20, delay = 0, top = '20%',
 
   return (
     <motion.div
-      className={`absolute ${sizeMap[size]} pointer-events-none`}
-      style={{ top, opacity, left: '-100px' }}
+      className={`absolute ${sizeMap[size]} pointer-events-none z-30`}
+      style={{ top, opacity, left: startX }}
       animate={{ x: ['0px', 'calc(100vw + 200px)'] }}
       transition={{
         duration: duration,
