@@ -11,12 +11,12 @@ const FloatingCloud = ({ size = 'medium', duration = 20, delay = 0, top = '20%',
   return (
     <motion.div
       className={`absolute ${sizeMap[size]} pointer-events-none`}
-      style={{ top, opacity }}
-      animate={{ x: ['-50px', '50px', '-50px'] }}
+      style={{ top, opacity, left: '-100px' }}
+      animate={{ x: ['0px', 'calc(100vw + 200px)'] }}
       transition={{
         duration: duration,
         repeat: Infinity,
-        ease: 'easeInOut',
+        ease: 'linear',
         delay: delay,
       }}
     >

@@ -45,13 +45,11 @@ const Hero = () => {
 
                 <motion.img src={`${import.meta.env.BASE_URL}parallax/stars.svg`} alt="" style={{ y: yBg }} className="absolute top-[-550px] left-0 w-full pointer-events-none opacity-50 mix-blend-screen" />
                 
-                {/* Floating clouds with different sizes and speeds */}
+                {/* Floating clouds from left to right */}
                 <div className="absolute inset-0 pointer-events-none overflow-hidden">
-                  <FloatingCloud size="large" duration={25} delay={0} top="10%" opacity={0.5} />
-                  <FloatingCloud size="medium" duration={30} delay={5} top="20%" opacity={0.6} />
-                  <FloatingCloud size="xlarge" duration={35} delay={10} top="15%" opacity={0.4} />
-                  <FloatingCloud size="small" duration={20} delay={15} top="25%" opacity={0.5} />
-                  <FloatingCloud size="large" duration={28} delay={8} top="18%" opacity={0.55} />
+                  <FloatingCloud size="large" duration={25} delay={0} top="15%" opacity={0.5} />
+                  <FloatingCloud size="medium" duration={30} delay={8} top="22%" opacity={0.6} />
+                  <FloatingCloud size="xlarge" duration={35} delay={16} top="10%" opacity={0.4} />
                 </div>
                 
                 <motion.img src={`${import.meta.env.BASE_URL}parallax/sun.svg`} alt="" style={{ x: xSun, y: ySun }} animate={{ rotate: 360 }} transition={{ duration: 12, repeat: Infinity, ease: "linear" }} className="absolute top-[30%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[40%] pointer-events-none mix-blend-screen" />
