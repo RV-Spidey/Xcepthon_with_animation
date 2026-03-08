@@ -31,7 +31,10 @@ const Hero = () => {
         <section ref={ref} className="relative min-h-[300vh] w-full bg-goku-dark">
             {/* The sticky container locks to the viewport for the entire 300vh scroll duration */}
             <div className="sticky top-0 h-[100vh] w-full overflow-visible">
+                {/* Sun glow layers */}
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-goku-orange/20 rounded-full blur-[120px] pointer-events-none animate-pulse-glow"></div>
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-goku-orange/30 rounded-full blur-[80px] pointer-events-none animate-sun-glow"></div>
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] border-2 border-goku-orange/40 rounded-full pointer-events-none animate-glow-pulse"></div>
                 <div className="absolute bottom-0 left-0 w-full h-[20vh] bg-gradient-to-t from-goku-dark/50 to-transparent z-10 pointer-events-none"></div>
 
                 <motion.img src={`${import.meta.env.BASE_URL}parallax/stars.svg`} alt="" style={{ y: yBg }} className="absolute top-[-550px] left-0 w-full pointer-events-none opacity-50 mix-blend-screen" />
@@ -113,13 +116,39 @@ const Hero = () => {
                 </div>
             </div>
 
-            {/* Required base CSS animation for the strike effect */}
+            {/* Required base CSS animations */}
             <style dangerouslySetInnerHTML={{
                 __html: `
         @keyframes strike {
           0% { transform: scaleX(0); opacity: 0;}
           50% { opacity: 1; }
           100% { transform: scaleX(0.8); opacity: 0; }
+        }
+        @keyframes sun-glow {
+          0%, 100% { 
+            box-shadow: 0 0 60px rgba(216, 140, 37, 0.6), 0 0 120px rgba(216, 140, 37, 0.3);
+            opacity: 0.8;
+          }
+          50% { 
+            box-shadow: 0 0 100px rgba(216, 140, 37, 0.8), 0 0 180px rgba(216, 140, 37, 0.5);
+            opacity: 1;
+          }
+        }
+        @keyframes glow-pulse {
+          0%, 100% { 
+            box-shadow: inset 0 0 30px rgba(216, 140, 37, 0.2), 0 0 40px rgba(216, 140, 37, 0.4);
+            transform: scale(1);
+          }
+          50% { 
+            box-shadow: inset 0 0 50px rgba(216, 140, 37, 0.4), 0 0 70px rgba(216, 140, 37, 0.6);
+            transform: scale(1.05);
+          }
+        }
+        .animate-sun-glow {
+          animation: sun-glow 4s ease-in-out infinite;
+        }
+        .animate-glow-pulse {
+          animation: glow-pulse 3s ease-in-out infinite;
         }
       `}} />
         </section>
