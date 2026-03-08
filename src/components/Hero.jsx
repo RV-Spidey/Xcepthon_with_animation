@@ -35,6 +35,23 @@ const Hero = () => {
                 <div className="absolute bottom-0 left-0 w-full h-[20vh] bg-gradient-to-t from-goku-dark/50 to-transparent z-10 pointer-events-none"></div>
 
                 <motion.img src={`${import.meta.env.BASE_URL}parallax/stars.svg`} alt="" style={{ y: yBg }} className="absolute top-[-550px] left-0 w-full pointer-events-none opacity-50 mix-blend-screen" />
+                {/* Radiating lines around sun */}
+                <div className="absolute top-[30%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[45%] h-[45%] pointer-events-none animate-spin-slow">
+                    <svg className="w-full h-full" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <line x1="100" y1="10" x2="100" y2="30" stroke="#FFD700" strokeWidth="3" strokeLinecap="round" />
+                        <line x1="145" y1="19" x2="152" y2="35" stroke="#FFD700" strokeWidth="3" strokeLinecap="round" />
+                        <line x1="180" y1="55" x2="165" y2="65" stroke="#FFD700" strokeWidth="3" strokeLinecap="round" />
+                        <line x1="190" y1="100" x2="170" y2="100" stroke="#FFD700" strokeWidth="3" strokeLinecap="round" />
+                        <line x1="181" y1="145" x2="165" y2="135" stroke="#FFD700" strokeWidth="3" strokeLinecap="round" />
+                        <line x1="145" y1="181" x2="152" y2="165" stroke="#FFD700" strokeWidth="3" strokeLinecap="round" />
+                        <line x1="100" y1="190" x2="100" y2="170" stroke="#FFD700" strokeWidth="3" strokeLinecap="round" />
+                        <line x1="55" y1="181" x2="48" y2="165" stroke="#FFD700" strokeWidth="3" strokeLinecap="round" />
+                        <line x1="20" y1="145" x2="35" y2="135" stroke="#FFD700" strokeWidth="3" strokeLinecap="round" />
+                        <line x1="10" y1="100" x2="30" y2="100" stroke="#FFD700" strokeWidth="3" strokeLinecap="round" />
+                        <line x1="19" y1="55" x2="35" y2="65" stroke="#FFD700" strokeWidth="3" strokeLinecap="round" />
+                        <line x1="55" y1="19" x2="48" y2="35" stroke="#FFD700" strokeWidth="3" strokeLinecap="round" />
+                    </svg>
+                </div>
                 <motion.img src={`${import.meta.env.BASE_URL}parallax/sun.svg`} alt="" style={{ y: ySun }} className="absolute top-[30%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[40%] pointer-events-none mix-blend-screen" />
                 <motion.img src={`${import.meta.env.BASE_URL}parallax/mountain-1.svg`} alt="" style={{ y: yBg }} className="absolute bottom-[80px] w-full left-0 pointer-events-none" />
                 <motion.img src={`${import.meta.env.BASE_URL}parallax/mountain-3.svg`} alt="" style={{ y: yMt2 }} className="absolute bottom-[40px] w-full left-0 pointer-events-none" />
@@ -113,13 +130,20 @@ const Hero = () => {
                 </div>
             </div>
 
-            {/* Required base CSS animation for the strike effect */}
+            {/* Required base CSS animations */}
             <style dangerouslySetInnerHTML={{
                 __html: `
         @keyframes strike {
           0% { transform: scaleX(0); opacity: 0;}
           50% { opacity: 1; }
           100% { transform: scaleX(0.8); opacity: 0; }
+        }
+        @keyframes spin-slow {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+          animation: spin-slow 20s linear infinite;
         }
       `}} />
         </section>
