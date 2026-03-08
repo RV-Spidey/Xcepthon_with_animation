@@ -43,6 +43,12 @@ const Hero = () => {
                 <div className="absolute bottom-0 left-0 w-full h-[20vh] bg-gradient-to-t from-goku-dark/50 to-transparent z-10 pointer-events-none"></div>
 
                 <motion.img src={`${import.meta.env.BASE_URL}parallax/stars.svg`} alt="" style={{ y: yBg }} className="absolute top-[-550px] left-0 w-full pointer-events-none opacity-50 mix-blend-screen" />
+                
+                {/* Additional clouds in the background sky */}
+                <motion.img src={`${import.meta.env.BASE_URL}parallax/clouds-left.svg`} alt="" className="absolute top-[15%] left-[5%] w-[30%] opacity-70 pointer-events-none mix-blend-screen" animate={{ x: [0, -20, 0] }} transition={{ duration: 8, repeat: Infinity }} />
+                <motion.img src={`${import.meta.env.BASE_URL}parallax/clouds-right.svg`} alt="" className="absolute top-[10%] right-[5%] w-[35%] opacity-60 pointer-events-none mix-blend-screen" animate={{ x: [0, 20, 0] }} transition={{ duration: 10, repeat: Infinity }} />
+                <motion.img src={`${import.meta.env.BASE_URL}parallax/clouds-left.svg`} alt="" className="absolute top-[25%] left-[10%] w-[25%] opacity-50 pointer-events-none mix-blend-screen" animate={{ x: [0, -15, 0] }} transition={{ duration: 12, repeat: Infinity }} />
+                
                 <motion.img src={`${import.meta.env.BASE_URL}parallax/sun.svg`} alt="" style={{ x: xSun, y: ySun }} animate={{ rotate: 360 }} transition={{ duration: 12, repeat: Infinity, ease: "linear" }} className="absolute top-[30%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[40%] pointer-events-none mix-blend-screen" />
                 <motion.img src={`${import.meta.env.BASE_URL}parallax/mountain-1.svg`} alt="" style={{ y: yMountainsBg, transformOrigin: "bottom center", scale: scaleMountains }} className="absolute bottom-[20px] sm:bottom-[35px] md:bottom-[50px] w-full left-0 pointer-events-none" />
                 <motion.img src={`${import.meta.env.BASE_URL}parallax/mountain-3.svg`} alt="" style={{ y: yMountainsMt2, transformOrigin: "bottom center", scale: scaleMountains }} className="absolute bottom-[15px] sm:bottom-[28px] md:bottom-[40px] w-full left-0 pointer-events-none" />
