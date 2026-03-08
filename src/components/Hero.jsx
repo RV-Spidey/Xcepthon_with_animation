@@ -30,7 +30,7 @@ const Hero = () => {
     return (
         <section ref={ref} className="relative min-h-[300vh] w-full bg-goku-dark">
             {/* The sticky container locks to the viewport for the entire 300vh scroll duration */}
-            <div className="sticky top-0 h-[100vh] w-full overflow-hidden">
+            <div className="sticky top-0 h-[100vh] w-full overflow-visible">
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-goku-orange/20 rounded-full blur-[120px] pointer-events-none animate-pulse-glow"></div>
                 <div className="absolute bottom-0 left-0 w-full h-[20vh] bg-gradient-to-t from-goku-dark/50 to-transparent z-10 pointer-events-none"></div>
 
@@ -42,7 +42,7 @@ const Hero = () => {
                 {/* Foreground Text Content (Z-10, between far mountains and close mountains) */}
                 <motion.div
                     style={{ y: yText }}
-                    className="absolute inset-0 z-10 flex flex-col items-center justify-center pt-20 px-4 sm:px-6 lg:px-8 text-center pointer-events-auto"
+                    className="absolute left-0 right-0 top-0 z-10 flex flex-col items-center justify-center h-screen pt-20 px-4 sm:px-6 lg:px-8 text-center pointer-events-auto"
                 >
                     <motion.div
                         initial={{ opacity: 0, scale: 0.9 }}

@@ -9,7 +9,7 @@ import Footer from './components/Footer'
 
 function App() {
   return (
-    <div className="min-h-screen bg-goku-dark text-white font-sans selection:bg-goku-orange selection:text-white overflow-hidden">
+    <div className="min-h-screen bg-goku-dark text-white font-sans selection:bg-goku-orange selection:text-white">
       <Navbar />
       <Hero />
       <About />
