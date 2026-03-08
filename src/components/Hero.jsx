@@ -35,23 +35,46 @@ const Hero = () => {
                 <div className="absolute bottom-0 left-0 w-full h-[20vh] bg-gradient-to-t from-goku-dark/50 to-transparent z-10 pointer-events-none"></div>
 
                 <motion.img src={`${import.meta.env.BASE_URL}parallax/stars.svg`} alt="" style={{ y: yBg }} className="absolute top-[-550px] left-0 w-full pointer-events-none opacity-50 mix-blend-screen" />
-                {/* Radiating lines around sun */}
-                <div className="absolute top-[30%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[45%] h-[45%] pointer-events-none animate-spin-slow">
+                {/* Radiating lines around sun - locked with sun movement */}
+                <motion.div style={{ y: ySun }} className="absolute top-[30%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[48%] h-[48%] pointer-events-none animate-spin-slow">
                     <svg className="w-full h-full" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <line x1="100" y1="10" x2="100" y2="30" stroke="#FFD700" strokeWidth="3" strokeLinecap="round" />
-                        <line x1="145" y1="19" x2="152" y2="35" stroke="#FFD700" strokeWidth="3" strokeLinecap="round" />
-                        <line x1="180" y1="55" x2="165" y2="65" stroke="#FFD700" strokeWidth="3" strokeLinecap="round" />
-                        <line x1="190" y1="100" x2="170" y2="100" stroke="#FFD700" strokeWidth="3" strokeLinecap="round" />
-                        <line x1="181" y1="145" x2="165" y2="135" stroke="#FFD700" strokeWidth="3" strokeLinecap="round" />
-                        <line x1="145" y1="181" x2="152" y2="165" stroke="#FFD700" strokeWidth="3" strokeLinecap="round" />
-                        <line x1="100" y1="190" x2="100" y2="170" stroke="#FFD700" strokeWidth="3" strokeLinecap="round" />
-                        <line x1="55" y1="181" x2="48" y2="165" stroke="#FFD700" strokeWidth="3" strokeLinecap="round" />
-                        <line x1="20" y1="145" x2="35" y2="135" stroke="#FFD700" strokeWidth="3" strokeLinecap="round" />
-                        <line x1="10" y1="100" x2="30" y2="100" stroke="#FFD700" strokeWidth="3" strokeLinecap="round" />
-                        <line x1="19" y1="55" x2="35" y2="65" stroke="#FFD700" strokeWidth="3" strokeLinecap="round" />
-                        <line x1="55" y1="19" x2="48" y2="35" stroke="#FFD700" strokeWidth="3" strokeLinecap="round" />
+                        <line x1="100" y1="8" x2="100" y2="25" stroke="#D8C5AD" strokeWidth="4" strokeLinecap="round" opacity="0.9" />
+                        <line x1="100" y1="8" x2="100" y2="25" stroke="#f07135" strokeWidth="2" strokeLinecap="round" opacity="0.6" />
+                        
+                        <line x1="142" y1="16" x2="152" y2="30" stroke="#D8C5AD" strokeWidth="4" strokeLinecap="round" opacity="0.9" />
+                        <line x1="142" y1="16" x2="152" y2="30" stroke="#f07135" strokeWidth="2" strokeLinecap="round" opacity="0.6" />
+                        
+                        <line x1="176" y1="42" x2="186" y2="58" stroke="#D8C5AD" strokeWidth="4" strokeLinecap="round" opacity="0.9" />
+                        <line x1="176" y1="42" x2="186" y2="58" stroke="#f07135" strokeWidth="2" strokeLinecap="round" opacity="0.6" />
+                        
+                        <line x1="192" y1="100" x2="175" y2="100" stroke="#D8C5AD" strokeWidth="4" strokeLinecap="round" opacity="0.9" />
+                        <line x1="192" y1="100" x2="175" y2="100" stroke="#f07135" strokeWidth="2" strokeLinecap="round" opacity="0.6" />
+                        
+                        <line x1="176" y1="158" x2="186" y2="142" stroke="#D8C5AD" strokeWidth="4" strokeLinecap="round" opacity="0.9" />
+                        <line x1="176" y1="158" x2="186" y2="142" stroke="#f07135" strokeWidth="2" strokeLinecap="round" opacity="0.6" />
+                        
+                        <line x1="142" y1="184" x2="152" y2="170" stroke="#D8C5AD" strokeWidth="4" strokeLinecap="round" opacity="0.9" />
+                        <line x1="142" y1="184" x2="152" y2="170" stroke="#f07135" strokeWidth="2" strokeLinecap="round" opacity="0.6" />
+                        
+                        <line x1="100" y1="192" x2="100" y2="175" stroke="#D8C5AD" strokeWidth="4" strokeLinecap="round" opacity="0.9" />
+                        <line x1="100" y1="192" x2="100" y2="175" stroke="#f07135" strokeWidth="2" strokeLinecap="round" opacity="0.6" />
+                        
+                        <line x1="58" y1="184" x2="48" y2="170" stroke="#D8C5AD" strokeWidth="4" strokeLinecap="round" opacity="0.9" />
+                        <line x1="58" y1="184" x2="48" y2="170" stroke="#f07135" strokeWidth="2" strokeLinecap="round" opacity="0.6" />
+                        
+                        <line x1="24" y1="158" x2="14" y2="142" stroke="#D8C5AD" strokeWidth="4" strokeLinecap="round" opacity="0.9" />
+                        <line x1="24" y1="158" x2="14" y2="142" stroke="#f07135" strokeWidth="2" strokeLinecap="round" opacity="0.6" />
+                        
+                        <line x1="8" y1="100" x2="25" y2="100" stroke="#D8C5AD" strokeWidth="4" strokeLinecap="round" opacity="0.9" />
+                        <line x1="8" y1="100" x2="25" y2="100" stroke="#f07135" strokeWidth="2" strokeLinecap="round" opacity="0.6" />
+                        
+                        <line x1="24" y1="42" x2="14" y2="58" stroke="#D8C5AD" strokeWidth="4" strokeLinecap="round" opacity="0.9" />
+                        <line x1="24" y1="42" x2="14" y2="58" stroke="#f07135" strokeWidth="2" strokeLinecap="round" opacity="0.6" />
+                        
+                        <line x1="58" y1="16" x2="48" y2="30" stroke="#D8C5AD" strokeWidth="4" strokeLinecap="round" opacity="0.9" />
+                        <line x1="58" y1="16" x2="48" y2="30" stroke="#f07135" strokeWidth="2" strokeLinecap="round" opacity="0.6" />
                     </svg>
-                </div>
+                </motion.div>
                 <motion.img src={`${import.meta.env.BASE_URL}parallax/sun.svg`} alt="" style={{ y: ySun }} className="absolute top-[30%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[40%] pointer-events-none mix-blend-screen" />
                 <motion.img src={`${import.meta.env.BASE_URL}parallax/mountain-1.svg`} alt="" style={{ y: yBg }} className="absolute bottom-[80px] w-full left-0 pointer-events-none" />
                 <motion.img src={`${import.meta.env.BASE_URL}parallax/mountain-3.svg`} alt="" style={{ y: yMt2 }} className="absolute bottom-[40px] w-full left-0 pointer-events-none" />
