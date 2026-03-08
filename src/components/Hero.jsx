@@ -44,9 +44,11 @@ const Hero = () => {
 
                 <motion.img src={`${import.meta.env.BASE_URL}parallax/stars.svg`} alt="" style={{ y: yBg }} className="absolute top-[-550px] left-0 w-full pointer-events-none opacity-100 mix-blend-screen" />
                 
-                {/* Cloud layers with full opacity */}
-                <motion.img src={`${import.meta.env.BASE_URL}parallax/clouds-left.svg`} alt="" className="absolute top-[5%] left-0 w-[40%] pointer-events-none opacity-100" style={{ filter: 'brightness(2)' }} animate={{ x: [0, -20, 0] }} transition={{ duration: 15, repeat: Infinity }} />
-                <motion.img src={`${import.meta.env.BASE_URL}parallax/clouds-right.svg`} alt="" className="absolute top-[3%] right-0 w-[45%] pointer-events-none opacity-100" style={{ filter: 'brightness(2)' }} animate={{ x: [0, 20, 0] }} transition={{ duration: 18, repeat: Infinity }} />
+                {/* Cloud layers with full opacity - all clouds from collection */}
+                <motion.img src={`${import.meta.env.BASE_URL}parallax/clouds-left.svg`} alt="" className="absolute top-[8%] left-0 w-[40%] pointer-events-none opacity-100" style={{ filter: 'brightness(2)' }} animate={{ x: [0, -25, 0] }} transition={{ duration: 20, repeat: Infinity }} />
+                <motion.img src={`${import.meta.env.BASE_URL}parallax/clouds-right.svg`} alt="" className="absolute top-[5%] right-0 w-[45%] pointer-events-none opacity-100" style={{ filter: 'brightness(2)' }} animate={{ x: [0, 25, 0] }} transition={{ duration: 18, repeat: Infinity }} />
+                <motion.img src={`${import.meta.env.BASE_URL}parallax/cloud-bottom.svg`} alt="" className="absolute bottom-[20%] left-[10%] w-[20%] pointer-events-none opacity-100" style={{ filter: 'brightness(2)' }} animate={{ x: [-10, 10, -10] }} transition={{ duration: 16, repeat: Infinity }} />
+                <motion.img src={`${import.meta.env.BASE_URL}parallax/clouds-bottom.svg`} alt="" className="absolute bottom-[15%] right-[8%] w-[22%] pointer-events-none opacity-100" style={{ filter: 'brightness(2)' }} animate={{ x: [10, -10, 10] }} transition={{ duration: 19, repeat: Infinity }} />
                 
                 <motion.img src={`${import.meta.env.BASE_URL}parallax/sun.svg`} alt="" style={{ x: xSun, y: ySun }} animate={{ rotate: 360 }} transition={{ duration: 12, repeat: Infinity, ease: "linear" }} className="absolute top-[30%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[40%] pointer-events-none mix-blend-screen" />
                 <motion.img src={`${import.meta.env.BASE_URL}parallax/mountain-1.svg`} alt="" style={{ y: yMountainsBg, transformOrigin: "bottom center", scale: scaleMountains }} className="absolute bottom-[20px] sm:bottom-[35px] md:bottom-[50px] w-full left-0 pointer-events-none" />
