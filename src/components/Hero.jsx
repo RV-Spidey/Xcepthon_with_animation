@@ -112,7 +112,7 @@ const Hero = () => {
                     <motion.img src={`${import.meta.env.BASE_URL}parallax/cloud-bottom.svg`} alt="" style={{ opacity: opacityCloudsBottom }} className="absolute bottom-0 w-full left-0 mix-blend-screen" />
                     <motion.img src={`${import.meta.env.BASE_URL}parallax/clouds-left.svg`} alt="" style={{ x: xCloudLeft }} className="absolute top-[40%] left-0 w-[20%] mix-blend-screen" />
                     <motion.img src={`${import.meta.env.BASE_URL}parallax/clouds-right.svg`} alt="" style={{ x: xCloudRight }} className="absolute top-[40%] right-0 w-[20%] mix-blend-screen" />
-                    <motion.img src={`${import.meta.env.BASE_URL}parallax/mountain-2.svg`} alt="" style={{ y: yMountainsMt1 }} className="absolute bottom-0 w-full left-0 drop-shadow-2xl" />
+                    <motion.img src={`${import.meta.env.BASE_URL}parallax/mountain-2.svg`} alt="" style={{ y: yMountainsMt1 }} className="absolute bottom-[-30px] w-full left-0 drop-shadow-2xl" />
                 </div>
             </div>
 
