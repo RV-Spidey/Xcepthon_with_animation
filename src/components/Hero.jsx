@@ -1,7 +1,6 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useRef } from 'react';
 import { ArrowRight, Terminal } from 'lucide-react';
-import ShootingStar from './ShootingStar';
 
 const Hero = () => {
     const ref = useRef(null);
@@ -44,17 +43,6 @@ const Hero = () => {
                 <div className="absolute bottom-0 left-0 w-full h-[20vh] bg-gradient-to-t from-goku-dark/50 to-transparent z-10 pointer-events-none"></div>
 
                 <motion.img src={`${import.meta.env.BASE_URL}parallax/stars.svg`} alt="" style={{ y: yBg }} className="absolute top-[-550px] left-0 w-full pointer-events-none opacity-50 mix-blend-screen" />
-                
-                {/* Shooting stars with random intervals */}
-                <ShootingStar delay={0.5} duration={1.5} />
-                <ShootingStar delay={3} duration={1.8} />
-                <ShootingStar delay={6.5} duration={1.4} />
-                <ShootingStar delay={10} duration={1.6} />
-                <ShootingStar delay={14} duration={1.5} />
-                <ShootingStar delay={18.5} duration={1.7} />
-                <ShootingStar delay={23} duration={1.4} />
-                <ShootingStar delay={27.5} duration={1.6} />
-                
                 <motion.img src={`${import.meta.env.BASE_URL}parallax/sun.svg`} alt="" style={{ x: xSun, y: ySun }} animate={{ rotate: 360 }} transition={{ duration: 12, repeat: Infinity, ease: "linear" }} className="absolute top-[30%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[40%] pointer-events-none mix-blend-screen" />
                 <motion.img src={`${import.meta.env.BASE_URL}parallax/mountain-1.svg`} alt="" style={{ y: yMountainsBg, transformOrigin: "bottom center", scale: scaleMountains }} className="absolute bottom-[20px] sm:bottom-[35px] md:bottom-[50px] w-full left-0 pointer-events-none" />
                 <motion.img src={`${import.meta.env.BASE_URL}parallax/mountain-3.svg`} alt="" style={{ y: yMountainsMt2, transformOrigin: "bottom center", scale: scaleMountains }} className="absolute bottom-[15px] sm:bottom-[28px] md:bottom-[40px] w-full left-0 pointer-events-none" />
