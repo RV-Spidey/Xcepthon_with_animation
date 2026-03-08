@@ -47,9 +47,9 @@ const Hero = () => {
                 
                 {/* Floating clouds from left to right */}
                 <div className="absolute inset-0 pointer-events-none overflow-hidden">
-                  <FloatingCloud size="large" duration={25} delay={0} top="15%" opacity={0.5} startX="calc(-15vw)" />
+                  <FloatingCloud size="large" duration={25} delay={0} top="15%" opacity={0.5} startX="calc(-100vw)" />
                   <FloatingCloud size="medium" duration={30} delay={8} top="22%" opacity={0.6} startX="30vw" />
-                  <FloatingCloud size="xlarge" duration={35} delay={16} top="10%" opacity={0.4} startX="calc(-20vw)" />
+                  <FloatingCloud size="xlarge" duration={35} delay={16} top="10%" opacity={0.4} startX="calc(-120vw)" />
                 </div>
                 
                 <motion.img src={`${import.meta.env.BASE_URL}parallax/sun.svg`} alt="" style={{ x: xSun, y: ySun }} animate={{ rotate: 360 }} transition={{ duration: 12, repeat: Infinity, ease: "linear" }} className="absolute top-[30%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[40%] pointer-events-none mix-blend-screen" />
