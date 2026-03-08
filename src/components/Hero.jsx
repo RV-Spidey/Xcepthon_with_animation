@@ -13,10 +13,10 @@ const Hero = () => {
     // Subtle background movements map to full scroll (0-1)
     const yBg = useTransform(scrollYProgress, [0, 1], ["0px", "100px"]);
     
-    // Mountains start visible on page load, then continue parallax throughout with extended animation
-    const yMountainsBg = useTransform(scrollYProgress, [0, 0.15, 1], ["0px", "0px", "300px"]);
-    const yMountainsMt2 = useTransform(scrollYProgress, [0, 0.15, 1], ["0px", "30px", "250px"]);
-    const yMountainsMt1 = useTransform(scrollYProgress, [0, 0.15, 1], ["0px", "50px", "200px"]);
+    // Mountains stay fixed until sun sets and content loads (0.4), then move down
+    const yMountainsBg = useTransform(scrollYProgress, [0, 0.4, 1], ["0px", "0px", "300px"]);
+    const yMountainsMt2 = useTransform(scrollYProgress, [0, 0.4, 1], ["0px", "0px", "250px"]);
+    const yMountainsMt1 = useTransform(scrollYProgress, [0, 0.4, 1], ["0px", "0px", "200px"]);
 
     // Phase 1 (0 to 0.4): Sun sets behind mountains. At 0.4, it's completely down.
     const ySun = useTransform(scrollYProgress, [0, 0.4], ["0px", "500px"]);
