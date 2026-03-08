@@ -39,8 +39,8 @@ const Hero = () => {
 
                 <motion.img src={`${import.meta.env.BASE_URL}parallax/stars.svg`} alt="" style={{ y: yBg }} className="absolute top-[-550px] left-0 w-full pointer-events-none opacity-50 mix-blend-screen" />
                 <motion.img src={`${import.meta.env.BASE_URL}parallax/sun.svg`} alt="" style={{ y: ySun }} className="absolute top-[30%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[40%] pointer-events-none mix-blend-screen" />
-                <motion.img src={`${import.meta.env.BASE_URL}parallax/mountain-1.svg`} alt="" style={{ y: yMountainsBg }} className="absolute bottom-[50px] w-full left-0 pointer-events-none" />
-                <motion.img src={`${import.meta.env.BASE_URL}parallax/mountain-3.svg`} alt="" style={{ y: yMountainsMt2 }} className="absolute bottom-[40px] w-full left-0 pointer-events-none" />
+                <motion.img src={`${import.meta.env.BASE_URL}parallax/mountain-1.svg`} alt="" style={{ y: yMountainsBg }} className="absolute bottom-[20px] sm:bottom-[35px] md:bottom-[50px] w-full left-0 pointer-events-none" />
+                <motion.img src={`${import.meta.env.BASE_URL}parallax/mountain-3.svg`} alt="" style={{ y: yMountainsMt2 }} className="absolute bottom-[15px] sm:bottom-[28px] md:bottom-[40px] w-full left-0 pointer-events-none" />
 
                 {/* Foreground Text Content (Z-10, between far mountains and close mountains) */}
                 <motion.div
@@ -112,7 +112,7 @@ const Hero = () => {
                     <motion.img src={`${import.meta.env.BASE_URL}parallax/cloud-bottom.svg`} alt="" style={{ opacity: opacityCloudsBottom }} className="absolute bottom-0 w-full left-0 mix-blend-screen" />
                     <motion.img src={`${import.meta.env.BASE_URL}parallax/clouds-left.svg`} alt="" style={{ x: xCloudLeft }} className="absolute top-[40%] left-0 w-[20%] mix-blend-screen" />
                     <motion.img src={`${import.meta.env.BASE_URL}parallax/clouds-right.svg`} alt="" style={{ x: xCloudRight }} className="absolute top-[40%] right-0 w-[20%] mix-blend-screen" />
-                    <motion.img src={`${import.meta.env.BASE_URL}parallax/mountain-2.svg`} alt="" style={{ y: yMountainsMt1 }} className="absolute bottom-[-30px] w-full left-0 drop-shadow-2xl" />
+                    <motion.img src={`${import.meta.env.BASE_URL}parallax/mountain-2.svg`} alt="" style={{ y: yMountainsMt1 }} className="absolute bottom-[-10px] sm:bottom-[-20px] md:bottom-[-30px] w-full left-0 drop-shadow-2xl" />
                 </div>
             </div>
 
