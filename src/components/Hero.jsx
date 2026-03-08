@@ -44,10 +44,10 @@ const Hero = () => {
 
                 <motion.img src={`${import.meta.env.BASE_URL}parallax/stars.svg`} alt="" style={{ y: yBg }} className="absolute top-[-550px] left-0 w-full pointer-events-none opacity-50 mix-blend-screen" />
                 
-                {/* Themed clouds in the background sky */}
-                <div className="themed-cloud cloud-1" style={{ top: '15%', left: '5%', width: '150px', height: '80px' }}></div>
-                <div className="themed-cloud cloud-2" style={{ top: '10%', right: '5%', width: '180px', height: '90px' }}></div>
-                <div className="themed-cloud cloud-3" style={{ top: '25%', left: '10%', width: '130px', height: '70px' }}></div>
+                {/* Additional clouds in the background sky */}
+                <motion.img src={`${import.meta.env.BASE_URL}parallax/clouds-left.svg`} alt="" className="absolute top-[15%] left-[5%] w-[30%] opacity-70 pointer-events-none mix-blend-screen" animate={{ x: [0, -20, 0] }} transition={{ duration: 8, repeat: Infinity }} />
+                <motion.img src={`${import.meta.env.BASE_URL}parallax/clouds-right.svg`} alt="" className="absolute top-[10%] right-[5%] w-[35%] opacity-60 pointer-events-none mix-blend-screen" animate={{ x: [0, 20, 0] }} transition={{ duration: 10, repeat: Infinity }} />
+                <motion.img src={`${import.meta.env.BASE_URL}parallax/clouds-left.svg`} alt="" className="absolute top-[25%] left-[10%] w-[25%] opacity-50 pointer-events-none mix-blend-screen" animate={{ x: [0, -15, 0] }} transition={{ duration: 12, repeat: Infinity }} />
                 
                 <motion.img src={`${import.meta.env.BASE_URL}parallax/sun.svg`} alt="" style={{ x: xSun, y: ySun }} animate={{ rotate: 360 }} transition={{ duration: 12, repeat: Infinity, ease: "linear" }} className="absolute top-[30%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[40%] pointer-events-none mix-blend-screen" />
                 <motion.img src={`${import.meta.env.BASE_URL}parallax/mountain-1.svg`} alt="" style={{ y: yMountainsBg, transformOrigin: "bottom center", scale: scaleMountains }} className="absolute bottom-[20px] sm:bottom-[35px] md:bottom-[50px] w-full left-0 pointer-events-none" />
