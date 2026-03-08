@@ -12,8 +12,15 @@ const Hero = () => {
 
     // Subtle background movements map to full scroll (0-1)
     const yBg = useTransform(scrollYProgress, [0, 1], ["0px", "100px"]);
-    const yMt2 = useTransform(scrollYProgress, [0, 1], ["0px", "30px"]);
-    const yMt1 = useTransform(scrollYProgress, [0, 1], ["0px", "50px"]); // Mountains slight adjust
+    
+    // Mountains come up from below during initial scroll (0-0.15)
+    const yMountainsBg = useTransform(scrollYProgress, [0, 0.15], ["350px", "0px"]);
+    const yMountainsMt2 = useTransform(scrollYProgress, [0, 0.15], ["350px", "30px"]);
+    const yMountainsMt1 = useTransform(scrollYProgress, [0, 0.15], ["350px", "50px"]);
+    
+    // After mountains are in view, continue with subtle parallax
+    const yMt2After = useTransform(scrollYProgress, [0.15, 1], ["30px", "60px"]);
+    const yMt1After = useTransform(scrollYProgress, [0.15, 1], ["50px", "100px"]);
 
     // Phase 1 (0 to 0.4): Sun sets behind mountains. At 0.4, it's completely down.
     const ySun = useTransform(scrollYProgress, [0, 0.4], ["0px", "500px"]);
@@ -21,9 +28,6 @@ const Hero = () => {
     // Phase 2 (0.3 to 0.8): Text rises from off-screen bottom to the center.
     // It starts rising before sun is fully set for a smooth transition, and finishes before 1.0.
     const yText = useTransform(scrollYProgress, [0, 0.3, 0.8], ["100vh", "100vh", "0vh"]);
-
-    // Mountain fade in: Start hidden, fade in during first 0.3 of scroll
-    const opacityMountains = useTransform(scrollYProgress, [0, 0.15], [0, 1]);
 
     // Clouds scatter slightly over the scroll
     const xCloudLeft = useTransform(scrollYProgress, [0, 1], ["0%", "-30%"]);
@@ -39,8 +43,8 @@ const Hero = () => {
 
                 <motion.img src={`${import.meta.env.BASE_URL}parallax/stars.svg`} alt="" style={{ y: yBg }} className="absolute top-[-550px] left-0 w-full pointer-events-none opacity-50 mix-blend-screen" />
                 <motion.img src={`${import.meta.env.BASE_URL}parallax/sun.svg`} alt="" style={{ y: ySun }} className="absolute top-[30%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[40%] pointer-events-none mix-blend-screen" />
-                <motion.img src={`${import.meta.env.BASE_URL}parallax/mountain-1.svg`} alt="" style={{ y: yBg, opacity: opacityMountains }} className="absolute bottom-[80px] w-full left-0 pointer-events-none" />
-                <motion.img src={`${import.meta.env.BASE_URL}parallax/mountain-3.svg`} alt="" style={{ y: yMt2, opacity: opacityMountains }} className="absolute bottom-[40px] w-full left-0 pointer-events-none" />
+                <motion.img src={`${import.meta.env.BASE_URL}parallax/mountain-1.svg`} alt="" style={{ y: yMountainsBg }} className="absolute bottom-[80px] w-full left-0 pointer-events-none" />
+                <motion.img src={`${import.meta.env.BASE_URL}parallax/mountain-3.svg`} alt="" style={{ y: yMountainsMt2 }} className="absolute bottom-[40px] w-full left-0 pointer-events-none" />
 
                 {/* Foreground Text Content (Z-10, between far mountains and close mountains) */}
                 <motion.div
@@ -112,7 +116,7 @@ const Hero = () => {
                     <motion.img src={`${import.meta.env.BASE_URL}parallax/cloud-bottom.svg`} alt="" style={{ opacity: opacityCloudsBottom }} className="absolute bottom-0 w-full left-0 mix-blend-screen" />
                     <motion.img src={`${import.meta.env.BASE_URL}parallax/clouds-left.svg`} alt="" style={{ x: xCloudLeft }} className="absolute top-[40%] left-0 w-[20%] mix-blend-screen" />
                     <motion.img src={`${import.meta.env.BASE_URL}parallax/clouds-right.svg`} alt="" style={{ x: xCloudRight }} className="absolute top-[40%] right-0 w-[20%] mix-blend-screen" />
-                    <motion.img src={`${import.meta.env.BASE_URL}parallax/mountain-2.svg`} alt="" style={{ y: yMt1, opacity: opacityMountains }} className="absolute bottom-0 w-full left-0 drop-shadow-2xl" />
+                    <motion.img src={`${import.meta.env.BASE_URL}parallax/mountain-2.svg`} alt="" style={{ y: yMountainsMt1 }} className="absolute bottom-0 w-full left-0 drop-shadow-2xl" />
                 </div>
             </div>
 
